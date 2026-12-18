@@ -13,4 +13,4 @@ PNG masters are saved locally in design-assets/collage-elements-v1 and design-as
 - s-ornate.webp: letters/23-letter-s.png (320px)
 - f-block, f-ornate, q-block, q-ornate, a-ornate, s-block: new FAQ heading PNGs (320px copies)
 
-Archived from the previous Vite FAQ design for future compositions. These assets are not used by the current Next.js FAQ page. The source PNGs are kept separately for iteration.
+Used by the restored Next.js FAQ collage and animated letter heading. Artwork is decorative, with empty alternative text; the heading keeps semantic text for screen readers. The source PNGs are kept separately for iteration.

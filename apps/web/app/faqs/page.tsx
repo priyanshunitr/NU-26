@@ -3,7 +3,7 @@ import SubpageShell from "@/components/SubpageShell/SubpageShell";
 
 export default function FaqsPage() {
   return (
-    <SubpageShell className="bg-[#fddaa5]" offsetClassName="">
+    <SubpageShell className="bg-[#f5efdf]" offsetClassName="">
       <Faqs />
     </SubpageShell>
   );
