@@ -1,0 +1,186 @@
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1308 / 651;
+  min-height: calc(100svh + var(--sheet-radius, 0px));
+  overflow: hidden;
+  isolation: isolate;
+  background: #790d26;
+  font-family: var(--font-yatra-one), var(--font-display);
+  font-size: 16px;
+  line-height: normal;
+}
+
+.hero__stage {
+  container-type: size;
+  --u: calc(100cqw / 1308);
+  --design-h: calc(100cqw * 651 / 1308);
+  --extra-h: max(0px, calc(100cqh - var(--design-h)));
+  --px: 0;
+  --py: 0;
+  position: absolute;
+  inset: 0;
+}
+
+/* Positions and alpha bounds come directly from the assembled Figma artwork. */
+.hero__asset {
+  position: absolute;
+  left: var(--d-x);
+  top: calc(var(--d-y) * var(--design-h) / 100 + var(--anchor, 0) * var(--extra-h));
+  width: var(--d-w);
+  height: calc(var(--d-h) * var(--design-h) / 100);
+  margin: 0;
+  translate: calc(var(--px) * var(--depth, 0) * var(--u))
+    calc(var(--py) * var(--depth, 0) * var(--u));
+  transform: rotate(var(--rotation));
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: translate;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero__asset--0 {
+  top: 0;
+  height: 100%;
+}
+
+.hero__asset--0 > img {
+  object-fit: cover;
+}
+
+.hero__stage[data-hovering="true"] .hero__asset {
+  transition-duration: 0.16s;
+}
+
+.hero__asset > img {
+  position: absolute;
+  left: var(--d-imageX);
+  top: var(--d-imageY);
+  width: var(--d-imageW);
+  height: var(--d-imageH);
+  max-width: none;
+}
+
+/* Keep the logo above the background paintings. */
+.hero__title { z-index: 2; }
+
+/* Give the registration plaque a little breathing room below the logo. */
+.hero__title {
+  transform: scale(0.92);
+  transform-origin: center top;
+}
+
+.hero__register {
+  --depth: 14;
+  --hover-y: 0px;
+  position: absolute;
+  left: 50%;
+  top: calc(438 * var(--u) + 0.55 * var(--extra-h));
+  width: calc(278 * var(--u));
+  height: max(44px, calc(52 * var(--u)));
+  transform: translate(-50%, -50%);
+  translate: calc(var(--px) * var(--depth) * var(--u))
+    calc(var(--py) * var(--depth) * var(--u) + var(--hover-y));
+  display: grid;
+  place-items: center;
+  z-index: 3;
+  color: #790d26;
+  font-size: max(15px, calc(27 * var(--u)));
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  will-change: translate;
+  transition:
+    translate 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms ease;
+}
+
+.hero__stage[data-hovering="true"] .hero__register {
+  transition-duration: 0.16s, 180ms;
+}
+
+/* Light interior variant of the painted plaque, aligned to its alpha bounds. */
+.hero__register-art {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: calc(52 * var(--u));
+  transform: translateY(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hero__register-art img {
+  position: absolute;
+  left: -0.74731434%;
+  top: -82.72058824%;
+  width: 101.44792153%;
+  height: 266.17647059%;
+  max-width: none;
+}
+
+.hero__register-label { position: relative; }
+
+.hero__register:hover {
+  --hover-y: -2px;
+  filter: brightness(1.04);
+}
+
+.hero__register:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.hero__register:active { --hover-y: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__asset,
+  .hero__register {
+    translate: none;
+    transition: none;
+    will-change: auto;
+  }
+  .hero__register:hover,
+  .hero__register:active { translate: none; }
+}
+
+@media (max-width: 600px) {
+  .hero { aspect-ratio: 390 / 680; }
+
+  .hero__stage {
+    --design-h: calc(100cqw * 680 / 390);
+  }
+
+  .hero__asset {
+    left: var(--m-x);
+    top: calc(var(--m-y) * var(--design-h) / 100 + var(--anchor, 0) * var(--extra-h));
+    width: var(--m-w);
+    height: calc(var(--m-h) * var(--design-h) / 100);
+  }
+
+  .hero__asset--0 {
+    top: 0;
+    height: 100%;
+  }
+
+  .hero__asset > img {
+    left: var(--m-imageX);
+    top: var(--m-imageY);
+    width: var(--m-imageW);
+    height: var(--m-imageH);
+  }
+
+  .hero__asset--0 > img { object-fit: cover; }
+
+  .hero__title { transform: none; }
+
+  .hero__register {
+    top: calc(306 / 680 * var(--design-h) + 0.55 * var(--extra-h));
+    width: 59.5%;
+    height: 50px;
+    font-size: clamp(20px, 6cqw, 28px);
+  }
+
+  .hero__register-art { height: 50px; }
+}

@@ -1,0 +1,55 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+:root {
+  --cream: #fcf9ed;
+  --paper: #f7f3e7;
+  --ink: #000;
+  --ink-soft: #1f1410;
+  --ink-muted: rgba(0, 0, 0, 0.61);
+
+  --maroon: #7a1424;
+  --marigold: #f2a516;
+  --saffron: #e8641b;
+  --rani: #d6246e;
+  --peacock: #0f6e6e;
+  --indigo: #2b2a72;
+  --parrot: #3f8f3a;
+
+  --container: 1200px;
+  --sheet-radius: clamp(20px, 3vw, 44px);
+  --gutter: clamp(20px, 4vw, 48px);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --font-display: var(--font-yatra-one), Georgia, serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-baloo-2: var(--font-bree-serif), var(--font-display);
+  --font-inria-serif: Georgia, serif;
+  --font-instrument-sans: var(--font-inter), system-ui, sans-serif;
+  interpolate-size: allow-keywords;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.section {
+  position: relative;
+  padding: clamp(64px, 10vw, 128px) 0;
+  scroll-margin-top: 16px;
+}
+
+.zigzag {
+  height: 24px;
+  background:
+    linear-gradient(135deg, var(--zz, var(--maroon)) 25%, transparent 25%) -12px 0 / 24px 24px,
+    linear-gradient(225deg, var(--zz, var(--maroon)) 25%, transparent 25%) -12px 0 / 24px 24px;
+}
+
+@keyframes wiggle {
+  0%, 100% { rotate: 0deg; }
+  25% { rotate: -6deg; }
+  75% { rotate: 6deg; }
+}

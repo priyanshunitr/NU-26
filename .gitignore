@@ -1,10 +1,28 @@
+# Dependencies
 node_modules
-dist
-.claude
+.pnp
+.pnp.js
 
-# Design working files from the hero rebuild (hundreds of MB, not part of the site)
-desi-collage-kit
-figma-recreation
-qa
-scripts
-design-qa.md
+# Turborepo
+.turbo
+
+# Next.js
+.next/
+out/
+build/
+dist/
+
+# Misc
+.DS_Store
+*.pem
+.env*.local
+
+# Debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+next-env.d.ts

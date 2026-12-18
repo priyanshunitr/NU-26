@@ -1,0 +1,140 @@
+.faqs {
+  position: relative;
+  background: #fddaa5;
+  padding-top: max(116px, calc(140 * (100vw / 1308)));
+  padding-bottom: calc(clamp(64px, 8vw, 112px) + var(--sheet-radius, 0px));
+  overflow: hidden;
+}
+
+.faqs__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.faqs__bg img {
+  object-fit: cover;
+}
+
+.faqs__bg-tint {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+    0.12236532241654174deg,
+    rgba(253, 218, 165, 0.2) 4.6181%,
+    rgba(183, 71, 72, 0.2) 99.819%
+  );
+}
+
+.faqs__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 880px;
+}
+
+.faqs__list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Each question is a ticket stub with a coloured tear-off edge. */
+.faq {
+  position: relative;
+  background: var(--cream);
+  border: 3px solid var(--ink);
+  border-left-width: 12px;
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+.faq:nth-child(3n + 1) { border-left-color: var(--rani); }
+.faq:nth-child(3n + 2) { border-left-color: var(--peacock); }
+.faq:nth-child(3n + 3) { border-left-color: var(--marigold); }
+
+.faq[open] {
+  background: #fff6dc;
+}
+
+.faq__q {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px 56px 18px 20px;
+  font-weight: 800;
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.35;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+}
+
+.faq__q::-webkit-details-marker { display: none; }
+
+.faq__q::after {
+  content: "+";
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  translate: 0 -50%;
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--maroon);
+}
+
+/* "+" spins into "×" when open. */
+.faq__q::after { transition: rotate 0.3s var(--spring); }
+.faq[open] .faq__q::after { rotate: 135deg; }
+
+.faq:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+/* Smooth open/close where the browser supports animating <details> (Chromium); instant elsewhere. */
+.faq::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size 0.35s ease, content-visibility 0.35s allow-discrete;
+}
+
+.faq[open]::details-content { block-size: auto; }
+
+.faq__num {
+  transition: rotate 0.5s var(--spring), background-color 0.2s;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-family: var(--font-display);
+  font-size: 18px;
+  color: var(--cream);
+  background: var(--maroon);
+  border-radius: 50%;
+}
+
+.faq[open] .faq__num {
+  rotate: 360deg;
+  background: var(--rani);
+}
+
+.faq__a {
+  margin: 0 20px;
+  padding: 16px 0 20px 60px;
+  border-top: 2px dashed rgba(0, 0, 0, 0.3);
+  font-size: 18px;
+}
+
+.faq__a a {
+  color: var(--maroon);
+  font-weight: 800;
+}
+
+.faq__a a:hover { color: var(--rani); }
+
+@media (max-width: 600px) {
+  .faq__a { padding-left: 0; }
+}

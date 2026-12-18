@@ -1,0 +1,326 @@
+.about {
+  position: relative;
+  width: 100%;
+  padding-bottom: var(--sheet-radius, 0px);
+  background: #fddaa5;
+  overflow: hidden;
+}
+
+.about__stage {
+  container-type: inline-size;
+  --u: calc(100cqw / 1308);
+  --nav-offset: calc(94 * var(--u));
+  --px: 0;
+  --py: 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  aspect-ratio: 1308 / 830;
+  overflow: hidden;
+}
+
+.about__bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.about__bg img {
+  object-fit: fill;
+}
+
+.about__prop,
+.about__parallax {
+  translate: calc(var(--px) * var(--depth, 0) * var(--u))
+    calc(var(--py) * var(--depth, 0) * var(--u));
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: translate;
+}
+
+.about__prop {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  user-select: none;
+}
+
+.about__stage[data-hovering="true"] .about__prop,
+.about__stage[data-hovering="true"] .about__parallax {
+  transition-duration: 0.16s;
+}
+
+.about__prop img {
+  object-fit: cover;
+}
+
+.about__mirchi {
+  left: calc(819 * var(--u));
+  top: var(--nav-offset);
+  width: calc(275.049 * var(--u));
+  height: calc(275.049 * var(--u));
+}
+
+.about__mirchi-inner {
+  position: relative;
+  width: calc(198.129 * var(--u));
+  height: calc(198.129 * var(--u));
+  transform: rotate(34deg);
+  flex: none;
+}
+
+.about__golgappa {
+  left: calc(991 * var(--u));
+  top: calc(-14 * var(--u) + var(--nav-offset));
+  width: calc(548.235 * var(--u));
+  height: calc(546.047 * var(--u));
+}
+
+.about__golgappa-inner {
+  position: relative;
+  width: calc(432.215 * var(--u));
+  height: calc(428.687 * var(--u));
+  transform: rotate(-19deg);
+  flex: none;
+}
+
+.about__chai {
+  left: calc(819 * var(--u));
+  top: calc(37 * var(--u) + var(--nav-offset));
+  width: calc(803.169 * var(--u));
+  height: calc(1019.839 * var(--u));
+}
+
+.about__chai-inner {
+  position: relative;
+  width: calc(504.139 * var(--u));
+  height: calc(896.246 * var(--u));
+  transform: rotate(-22deg);
+  flex: none;
+}
+
+.about__nazar {
+  left: calc(-127 * var(--u));
+  top: calc(24 * var(--u) + var(--nav-offset));
+  width: calc(458.29 * var(--u));
+  height: calc(395.357 * var(--u));
+}
+
+.about__nazar-inner {
+  position: relative;
+  width: calc(304 * var(--u));
+  height: calc(393 * var(--u));
+  transform: rotate(105deg);
+  flex: none;
+}
+
+.about__woman {
+  left: calc(88 * var(--u));
+  top: calc(164 * var(--u) + var(--nav-offset));
+  width: calc(374 * var(--u));
+  height: calc(665 * var(--u));
+}
+
+.about__woman-inner {
+  position: relative;
+  width: calc(374 * var(--u));
+  height: calc(665 * var(--u));
+  transform: scaleX(-1);
+  flex: none;
+}
+
+.about__accent {
+  width: calc(111 * var(--u));
+  height: calc(111 * var(--u));
+}
+
+.about__accent--top {
+  left: calc(423 * var(--u));
+  top: calc(176 * var(--u) + var(--nav-offset));
+}
+
+.about__accent--bottom {
+  left: calc(901 * var(--u));
+  top: calc(488 * var(--u) + var(--nav-offset));
+}
+
+.about__accent-inner {
+  position: relative;
+  width: calc(111 * var(--u));
+  height: calc(111 * var(--u));
+  flex: none;
+}
+
+.about__accent-inner--top {
+  transform: scaleX(-1);
+}
+
+.about__accent-inner--bottom {
+  transform: scaleY(-1);
+}
+
+.about__content {
+  position: static;
+}
+
+.about__kicker {
+  position: absolute;
+  left: calc(522 * var(--u));
+  top: calc(4 * var(--u) + var(--nav-offset));
+  width: calc(193 * var(--u));
+  height: calc(109 * var(--u));
+  pointer-events: none;
+}
+
+.about__kicker img {
+  object-fit: cover;
+}
+
+.about__title-art {
+  position: absolute;
+  left: calc(462 * var(--u));
+  top: calc(37 * var(--u) + var(--nav-offset));
+  width: calc(532 * var(--u));
+  height: calc(177 * var(--u));
+  pointer-events: none;
+}
+
+.about__title-art img {
+  object-fit: cover;
+}
+
+.about__copy {
+  position: absolute;
+  left: calc(495 * var(--u));
+  top: calc(236 * var(--u) + var(--nav-offset));
+  width: calc(458 * var(--u));
+  font-family: var(--font-athiti), var(--font-body);
+  font-weight: 400;
+  font-size: calc(26 * var(--u));
+  line-height: 1.08;
+  letter-spacing: calc(0.52 * var(--u));
+  color: #000;
+  text-align: justify;
+}
+
+.about__copy p + p {
+  margin-top: calc(10 * var(--u));
+}
+
+.about__copy strong {
+  font-weight: 600;
+}
+
+.about__tagline {
+  position: absolute;
+  left: calc(496 * var(--u));
+  top: calc(598 * var(--u) + var(--nav-offset));
+  font-family: var(--font-athiti), var(--font-body);
+  font-weight: 600;
+  font-size: calc(24 * var(--u));
+  line-height: 1.08;
+  letter-spacing: calc(0.48 * var(--u));
+  color: #000;
+  white-space: nowrap;
+}
+
+.about__hindi {
+  position: absolute;
+  left: calc(562 * var(--u));
+  top: calc(638 * var(--u) + var(--nav-offset));
+  width: calc(345 * var(--u));
+  font-family: var(--font-bakbak-one), sans-serif;
+  font-weight: 400;
+  font-size: calc(40 * var(--u));
+  line-height: 1.08;
+  letter-spacing: calc(2.4 * var(--u));
+  color: #a8240c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about__prop,
+  .about__parallax {
+    translate: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .about__parallax {
+    translate: none;
+    transition: none;
+  }
+
+  .about__stage {
+    aspect-ratio: auto;
+    padding: calc(88 * (100vw / 390) + 16px) 20px 48px;
+  }
+
+  .about__woman,
+  .about__nazar,
+  .about__golgappa,
+  .about__chai,
+  .about__mirchi,
+  .about__accent {
+    opacity: 0.22;
+  }
+
+  .about__content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    max-width: 520px;
+    margin-inline: auto;
+  }
+
+  .about__kicker {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 150px;
+    height: 85px;
+    margin-bottom: -20px;
+  }
+
+  .about__title-art {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(100%, 340px);
+    height: auto;
+    aspect-ratio: 532 / 177;
+  }
+
+  .about__copy {
+    position: static;
+    width: 100%;
+    font-size: 18px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+    text-align: left;
+  }
+
+  .about__copy p + p {
+    margin-top: 10px;
+  }
+
+  .about__tagline {
+    position: static;
+    font-size: 18px;
+    letter-spacing: 0.02em;
+    white-space: normal;
+  }
+
+  .about__hindi {
+    position: static;
+    width: auto;
+    font-size: 28px;
+    letter-spacing: 0.06em;
+  }
+}
